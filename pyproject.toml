@@ -1,0 +1,5 @@
+[project]
+name = "optical-hil"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = ["ruff", "pytest", "numpy", "cocotb>=2,<3", "pytest-cov"]

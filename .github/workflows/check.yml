@@ -1,0 +1,15 @@
+name: verification
+on: [pull_request, push]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: cachix/install-nix-action@v31
+      - run: nix develop -c just ci
+      - if: github.event_name == 'pull_request'
+        run: git diff "${{ github.event.pull_request.base.sha }}" "${{ github.event.pull_request.head.sha }}" -- ARCHITECTURE.md INTERFACES.md architecture.json docs/decisions >> "$GITHUB_STEP_SUMMARY"
