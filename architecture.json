@@ -25,12 +25,13 @@
       "provides": "mirror pitch in mrad",
       "requires": [
         "profiler",
-        "optics"
+        "optics",
+        "integrator"
       ]
     }
   },
   "pins": {
     "opossum": "a6239cb89d91720997c2bb4a47c07d3b6a46c87e",
-    "beam-controller-fpga": "b6525c312bc1b2b9ea7ad8cabf59d2411040aba7"
+    "beam-controller-fpga": "35c93e7931ea2eee6a3cc73fb8afa02b8220781a"
   }
 }
