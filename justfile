@@ -26,7 +26,7 @@ coverage:
 
 check: lint test architecture
 
-ci: setup check coverage
+ci: setup check coverage integration synth
 
 review url:
     python3 tools/review.py review {{quote(url)}}
@@ -45,3 +45,9 @@ trace:
 
 experiment: trace
     uv run --locked python tools/camera.py
+
+integration: experiment
+    uv run --locked python tools/replay.py
+
+synth:
+    uv run --locked python -c "import runpy,subprocess; subprocess.run(['just','synth'],cwd=runpy.run_path('tools/replay.py')['checkout'](),check=True)"
