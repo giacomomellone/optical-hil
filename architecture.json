@@ -23,6 +23,6 @@
   },
   "pins": {
     "opossum": "a6239cb89d91720997c2bb4a47c07d3b6a46c87e",
-    "beam-controller-fpga": "c3c2cd8da9ed50d047f69456e40cbc014bcdc0a8"
+    "beam-controller-fpga": "f504efc315c2199f730ddb2eec36aabadf280bb6"
   }
 }
