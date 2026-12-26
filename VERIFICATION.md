@@ -1,0 +1,1 @@
+Trace 0, +1, −1, 0 mrad. Compare detector displacement with 100 mm × tan(2θ), then measure camera quantization separately. Demand exact integer RTL agreement. Preserve revisions, calibration, frame hashes and failures. Hardware replay follows simulated closure.

@@ -1,0 +1,1 @@
+At 100 mm propagation a ±1 mrad pitch change should move a fixed detector image by ±4 pixels. Return to nominal must restore the original measurement. Preserve evidence sufficient for replay. Compare fresh and reused optical scenes, raster and hardware values independently.

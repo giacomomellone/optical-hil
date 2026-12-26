@@ -1,0 +1,1 @@
+Follow AGENTS.md. Run just check during iteration and just ci before review in the locked Nix environment. Include the limitation, alternatives, before and after diagrams, ownership, interface, timing and resource changes, evidence, reproduction steps and remaining risks. Review and trust project hooks locally only after inspecting them. Owners merge reviewed changes.

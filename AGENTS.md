@@ -1,0 +1,3 @@
+Read REQUIREMENTS.md and identify affected contracts, owners and timing before editing. Work independently on focused branches. Update decisions, interfaces and tests alongside changes. Explain design choices, assumptions and unresolved failures in reviewable commits and PRs. Never relax tolerances, tests or gates to pass.
+
+Use descriptive names, explicit units and named constants. Handle errors explicitly. Document limits. Keep Python references independent and deterministic. Use Ruff. In Rust prefer typed units, checked conversions, justified unsafe and boundary tests. In RTL specify widths, signedness, reset, latency, fixed point and overflow. Avoid implicit nets and latches.
