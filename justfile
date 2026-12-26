@@ -42,3 +42,6 @@ architecture:
 trace:
     mkdir -p build
     cargo run --locked --bin trace > build/hits.csv
+
+experiment: trace
+    uv run --locked python tools/camera.py
