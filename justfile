@@ -22,11 +22,11 @@ test:
     uv run --locked pytest -q
 
 coverage:
-    uv run --locked pytest --cov=verification --cov-branch
+    uv run --locked pytest --cov=tools --cov-branch
 
 check: lint test architecture
 
-ci: setup check coverage integration synth
+ci: setup check coverage integration synth feedback
 
 review url:
     python3 tools/review.py review {{quote(url)}}
@@ -51,3 +51,7 @@ integration: experiment
 
 synth:
     uv run --locked python -c "import runpy,subprocess; subprocess.run(['just','synth'],cwd=runpy.run_path('tools/replay.py')['checkout'](),check=True)"
+
+feedback:
+    cargo build --locked
+    uv run --locked python tools/loop.py

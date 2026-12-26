@@ -35,6 +35,12 @@ def checkout():
         and (folder / "rtl").exists()
     ):
         raise RuntimeError("Dirty instrument checkout")
+    if subprocess.run(
+        ["git", "-C", folder, "cat-file", "-e", pin + "^{commit}"],
+        stderr=subprocess.DEVNULL,
+        check=False,
+    ).returncode:
+        subprocess.run(["git", "-C", folder, "fetch", "origin", pin], check=True)
     subprocess.run(["git", "-C", folder, "checkout", "--detach", pin], check=True)
     return folder
 

@@ -1,3 +1,5 @@
 Trace 0, +1, −1, 0 mrad. Compare detector displacement with 100 mm × tan(2θ), then measure camera quantization separately. Demand exact integer RTL agreement. Preserve revisions, calibration, frame hashes and failures. Hardware replay follows simulated closure.
 
 Use `just experiment`. The gain is fixed at 12500 counts/J. Bins include their left edges. Round accumulated energy to nearest even and clip to 8 bits. The initial optical tolerance of 0.01 pixel allows 0.5 µm geometric error. For this sampled Gaussian the maximum observed raster error is 0.0122 pixel. Use a 0.05 pixel regression limit for this configuration, including sampling and rounding. Fresh and repeat rasters must match byte for byte.
+
+The initial 12-sample RTL feedback experiment used a constant −1 mrad offset. The optical position error fell from 4.000005 pixels to 0.125 on observation six and stayed inside the 0.25 pixel band. The last observation was −0.003906 pixel. The small overshoot reflects the discrete control and camera resolution. The modeled actuator had no delay. No board measurements are implied.

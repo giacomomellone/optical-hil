@@ -19,10 +19,18 @@
       "owner": "optical-hil",
       "provides": "detector hits",
       "requires": []
+    },
+    "feedback": {
+      "owner": "optical-hil",
+      "provides": "mirror pitch in mrad",
+      "requires": [
+        "profiler",
+        "optics"
+      ]
     }
   },
   "pins": {
     "opossum": "a6239cb89d91720997c2bb4a47c07d3b6a46c87e",
-    "beam-controller-fpga": "f504efc315c2199f730ddb2eec36aabadf280bb6"
+    "beam-controller-fpga": "b6525c312bc1b2b9ea7ad8cabf59d2411040aba7"
   }
 }
