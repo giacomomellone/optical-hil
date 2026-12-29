@@ -12,4 +12,6 @@ jobs:
       - uses: cachix/install-nix-action@v31
       - run: nix develop -c just ci
       - if: github.event_name == 'pull_request'
-        run: git diff "${{ github.event.pull_request.base.sha }}" "${{ github.event.pull_request.head.sha }}" -- ARCHITECTURE.md INTERFACES.md architecture.json docs/decisions >> "$GITHUB_STEP_SUMMARY"
+        run: |
+          echo '### Changed specifications and diagrams' >> "$GITHUB_STEP_SUMMARY"
+          git diff --name-status "${{ github.event.pull_request.base.sha }}"...HEAD -- docs architecture.json >> "$GITHUB_STEP_SUMMARY"

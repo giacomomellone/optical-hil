@@ -22,4 +22,12 @@ coverage:
 
 check: lint test
 
-ci: setup check coverage
+ci: setup check coverage docs-check
+
+# Browse the engineering guide at the URL printed by MkDocs
+docs:
+    uv run --locked mkdocs serve
+
+# Validate the same Markdown and SVGs used on GitHub
+docs-check:
+    uv run --locked mkdocs build --strict

@@ -1,1 +1,5 @@
-Follow AGENTS.md. Run just check during iteration and just ci before review in the locked Nix environment. Include the limitation, alternatives, before and after diagrams, ownership, interface, timing and resource changes, evidence, reproduction steps and remaining risks. Review and trust project hooks locally only after inspecting them. Owners merge reviewed changes.
+# Contributing
+
+Start with the [engineering guide](docs/index.md). Follow [the project conventions](AGENTS.md) and review any local hook before trusting it.
+
+Keep each PR about one engineering decision. Show the previous limitation, why the change works and how to reproduce the result. Include consequences for timing, accuracy or compatibility when they change. Identify what remains unverified. A small fix can fit in a paragraph.
