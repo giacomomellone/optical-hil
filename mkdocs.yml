@@ -1,0 +1,8 @@
+site_name: optical-hil
+theme: mkdocs
+site_dir: build/site
+strict: true
+validation:
+  links:
+    anchors: warn
+    unrecognized_links: warn
