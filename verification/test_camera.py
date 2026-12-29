@@ -1,9 +1,7 @@
-import runpy
-
 import numpy as np
 import pytest
 
-raster = runpy.run_path("tools/camera.py")["raster"]
+from tools.camera import predicted_column, raster, select
 
 
 def test_edges_and_clipping():
@@ -15,3 +13,16 @@ def test_edges_and_clipping():
 def test_invalid_energy():
     with pytest.raises(ValueError):
         raster(np.zeros(1), np.zeros(1), np.array([-1]))
+
+
+def test_mislabeled_scene():
+    hits = np.array(
+        [("reuse", 1, -1)], dtype=[("scene", "U10"), ("frame", int), ("mrad", float)]
+    )
+    with pytest.raises(ValueError, match="expected 1 mrad"):
+        select(hits, "reuse", 1, 1)
+
+
+def test_pitch_sign_and_scale():
+    assert predicted_column(1) == pytest.approx(27.5, abs=0.00001)
+    assert predicted_column(-1) == pytest.approx(35.5, abs=0.00001)

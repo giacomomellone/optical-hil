@@ -667,6 +667,7 @@ dependencies = [
  "nalgebra",
  "opossum_core",
  "uom",
+ "uuid",
 ]
 
 [[package]]

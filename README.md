@@ -1,12 +1,21 @@
-# optical-hil
-Optical simulation and hardware-in-the-loop verification for beam control systems
+# Optical hardware-in-the-loop simulation
 
-## Development
+Test beam alignment without a physical optical bench. OPOSSUM traces the reflected beam onto a stationary detector. A virtual camera feeds the same bytes to a numerical reference and the simulated FPGA.
 
-Enter `nix develop`, run `just setup`, then `just ci`. Use `just check` during development. See [architecture](ARCHITECTURE.md), [contracts](INTERFACES.md) and [verification](VERIFICATION.md).
+![System boundaries and data flow](docs/diagrams/system.svg)
 
-Run `just review https://github.com/giacomomellone/optical-hil/pull/2` and open the printed file URL. Red shows old contracts and green shows new ones. FPGA comparisons hold the local committed host revision constant. Older revisions may lack inventories. Only use `just reproduce URL` after trusting both revisions. It executes code with host access in temporary worktrees and requires sibling clones.
+A **+1 mrad** mirror rotation moves the spot about 200 µm toward smaller column numbers. At 50 µm per pixel, the centroid moves from 31.5 to about 27.5.
 
-## Measurement experiment
+Replay compares recorded camera images against simulated RTL. Physical operation is unverified.
 
-Run `just integration` to trace the pitch sequence, rasterize hits and simulate the pinned RTL. The build directory contains hits.csv, unsigned raw frames, camera.json and report.json. Set RTL_DIR to an absolute path for local instrument development. Only use trusted overrides since replay executes the instrument driver. Run `just synth` to map the same revision. The simulation verifies arithmetic and cycle latency independently of hardware timing.
+[Architecture](docs/index.md) · [Specifications](docs/specifications/optics.md) · [Verification](docs/verification.md)
+
+## Get started
+
+```sh
+nix develop
+just setup
+just integration
+```
+
+[Development guide](docs/development.md)
