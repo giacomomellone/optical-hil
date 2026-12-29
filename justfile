@@ -18,11 +18,10 @@ test:
     uv run --locked pytest -q
 
 coverage:
-    uv run --locked pytest --cov=verification --cov-branch
+    uv run --locked pytest --cov=tools --cov-branch
 
 check: lint test architecture
 
-ci: setup check coverage
 
 review url:
     python3 tools/review.py review {{quote(url)}}
@@ -32,4 +31,13 @@ reproduce url:
     python3 tools/review.py reproduce {{quote(url)}}
 
 architecture:
-    python3 -m json.tool architecture.json
+    python3 -m json.tool architecture.json > /dev/null
+ci: setup check coverage docs-check
+
+# Browse the engineering guide at the URL printed by MkDocs
+docs:
+    uv run --locked mkdocs serve
+
+# Validate the same Markdown and SVGs used on GitHub
+docs-check:
+    uv run --locked mkdocs build --strict
