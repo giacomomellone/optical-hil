@@ -22,11 +22,10 @@ test:
     uv run --locked pytest -q
 
 coverage:
-    uv run --locked pytest --cov=verification --cov-branch
+    uv run --locked pytest --cov=tools --cov-branch
 
 check: lint test architecture
 
-ci: setup check coverage
 
 review url:
     python3 tools/review.py review {{quote(url)}}
@@ -36,12 +35,22 @@ reproduce url:
     python3 tools/review.py reproduce {{quote(url)}}
 
 architecture:
-    cargo metadata --locked --no-deps --format-version 1
-    python3 -m json.tool architecture.json
+    cargo metadata --locked --no-deps --format-version 1 > /dev/null
+    python3 -m json.tool architecture.json > /dev/null
 
 trace:
     mkdir -p build
     cargo run --locked --bin trace > build/hits.csv
+
+ci: setup check coverage docs-check experiment
+
+# Browse the engineering guide at the URL printed by MkDocs
+docs:
+    uv run --locked mkdocs serve
+
+# Validate the same Markdown and SVGs used on GitHub
+docs-check:
+    uv run --locked mkdocs build --strict
 
 experiment: trace
     uv run --locked python tools/camera.py

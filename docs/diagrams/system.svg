@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 238" role="img">
+  <title>Optical hardware-in-the-loop simulation</title>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><polygon points="0,0 6,3 0,6" fill="#246387"/></marker>
+    <style>
+      text { font: 16px system-ui, sans-serif; fill: #153858 }
+      .label { font-weight: bold }
+      .flow { stroke: #246387; stroke-width: 2; fill: none; marker-end: url(#arrow) }
+      .wave { stroke: #086c62; stroke-width: 3; fill: none }
+    </style>
+  </defs>
+  <rect width="840" height="238" rx="10" fill="#f6fafc"/>
+  <rect x="18" y="12" width="510" height="154" rx="8" fill="#e1eff8" stroke="#457796" stroke-dasharray="5 4"/>
+  <text x="36" y="41" class="label">Optical host</text>
+  <rect x="25" y="65" width="200" height="82" rx="7" fill="white" stroke="#52809c"/>
+  <text x="125" y="96" text-anchor="middle" class="label">OPOSSUM</text>
+  <text x="125" y="123" text-anchor="middle">Fixed detector</text>
+  <rect x="320" y="65" width="200" height="82" rx="7" fill="white" stroke="#52809c"/>
+  <text x="420" y="96" text-anchor="middle" class="label">Host camera</text>
+  <text x="420" y="123" text-anchor="middle">Quantized image</text>
+  <rect x="615" y="65" width="200" height="82" rx="7" fill="white" stroke="#52809c"/>
+  <text x="715" y="96" text-anchor="middle" class="label">Simulated FPGA</text>
+  <text x="715" y="123" text-anchor="middle">Profiler and controller</text>
+  <path class="flow" d="M225 106h94"/><text x="272" y="92" text-anchor="middle">hits</text>
+  <path class="flow" d="M520 106h94"/><text x="567" y="92" text-anchor="middle">bytes</text>
+  <path class="flow" d="M715 148v65H125v-65"/><text x="420" y="202" text-anchor="middle">Host converts correction to mirror pitch for the next trace</text>
+</svg>
