@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 312" role="img">
+  <title>A rotating mirror displaces the spot on a stationary detector</title>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><polygon points="0,0 6,3 0,6" fill="#246387"/></marker>
+    <style>
+      text { font: 16px system-ui, sans-serif; fill: #153858 }
+      .label { font-weight: bold }
+      .flow { stroke: #246387; stroke-width: 2; fill: none; marker-end: url(#arrow) }
+      .wave { stroke: #086c62; stroke-width: 3; fill: none }
+    </style>
+  </defs>
+  <rect width="840" height="312" rx="10" fill="#f6fafc"/>
+  <rect x="235" y="35" width="270" height="10" fill="#193853"/>
+  <text x="525" y="46" class="label">Fixed detector</text>
+  <path d="M310 288L430 168" stroke="#577997" stroke-width="9"/>
+  <path class="flow" d="M40 228H370V46"/>
+  <path class="wave" d="M370 228L436 46"/>
+  <path d="M370 130A98 98 0 0 1 403.4 135.9" fill="none" stroke="#086c62" stroke-width="2"/>
+  <path d="M370 22H436" stroke="#086c62" stroke-width="2"/>
+  <text x="452" y="24">Δx</text><text x="410" y="157">2θ</text>
+  <text x="54" y="213">Collimated beam</text><text x="455" y="250">45° mirror</text>
+  <text x="245" y="123">100 mm</text><text x="531" y="103">Angle exaggerated</text>
+  <text x="531" y="128">for visibility</text>
+</svg>
