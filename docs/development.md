@@ -7,3 +7,9 @@ Run `just check` while editing and `just ci` before review. The optional Codex S
 ## Documentation
 
 Read the Markdown directly on GitHub or run `just docs` for local search and navigation. Run `just docs-check` to check links and build the site under `build/site`. Keep source SVGs next to the pages and include text descriptions.
+
+## Review a change
+
+Run `just review https://github.com/giacomomellone/optical-hil/pull/3` from a published checkout with authenticated gh. Open the printed local URL. The page highlights changed components and links to the PR, specifications and checks. Expand either revision for its dependencies. Older branches can lack inventory data. Comparing FPGA revisions holds the current committed host revision constant.
+
+Only run `just reproduce URL` after trusting both revisions. This runs code with host access in temporary Git worktrees. It requires sibling clones and a CI recipe on each revision.
