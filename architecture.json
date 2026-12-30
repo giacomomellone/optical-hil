@@ -1,6 +1,13 @@
 {
-  "components": {},
+  "components": {
+    "optics": {
+      "owner": "optical-hil",
+      "provides": "weighted detector hits in \u00b5m and J",
+      "requires": []
+    }
+  },
   "pins": {
-    "beam-controller-fpga": "3af7e77e5cbe1ffedf1ae377074903414d2e5d82"
+    "beam-controller-fpga": "3af7e77e5cbe1ffedf1ae377074903414d2e5d82",
+    "opossum": "a6239cb89d91720997c2bb4a47c07d3b6a46c87e"
   }
 }

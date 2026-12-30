@@ -1,0 +1,18 @@
+[package]
+name = "optical-adapter"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[[bin]]
+name = "trace"
+path = "crates/adapter/main.rs"
+
+[dependencies]
+opossum_core = { git = "https://github.com/giacomomellone/opossum", rev = "a6239cb89d91720997c2bb4a47c07d3b6a46c87e" }
+nalgebra = "0.35"
+uom = "0.38"
+uuid = "1"
+
+[profile.dev]
+debug = 0
