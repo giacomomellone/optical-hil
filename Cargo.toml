@@ -12,6 +12,7 @@ path = "crates/adapter/main.rs"
 opossum_core = { git = "https://github.com/giacomomellone/opossum", rev = "a6239cb89d91720997c2bb4a47c07d3b6a46c87e" }
 nalgebra = "0.35"
 uom = "0.38"
+uuid = "1"
 
 [profile.dev]
 debug = 0

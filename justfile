@@ -26,7 +26,6 @@ coverage:
 
 check: lint test architecture
 
-ci: setup check coverage integration synth feedback
 
 review url:
     python3 tools/review.py review {{quote(url)}}
@@ -36,22 +35,32 @@ reproduce url:
     python3 tools/review.py reproduce {{quote(url)}}
 
 architecture:
-    cargo metadata --locked --no-deps --format-version 1
-    python3 -m json.tool architecture.json
+    cargo metadata --locked --no-deps --format-version 1 > /dev/null
+    python3 -m json.tool architecture.json > /dev/null
 
 trace:
     mkdir -p build
     cargo run --locked --bin trace > build/hits.csv
 
+ci: setup check coverage docs-check integration synth feedback
+
+# Browse the engineering guide at the URL printed by MkDocs
+docs:
+    uv run --locked mkdocs serve
+
+# Validate the same Markdown and SVGs used on GitHub
+docs-check:
+    uv run --locked mkdocs build --strict
+
 experiment: trace
     uv run --locked python tools/camera.py
 
 integration: experiment
-    uv run --locked python tools/replay.py
+    uv run --locked python -m tools.replay
 
 synth:
-    uv run --locked python -c "import runpy,subprocess; subprocess.run(['just','synth'],cwd=runpy.run_path('tools/replay.py')['checkout'](),check=True)"
+    uv run --locked python -m tools.instrument
 
 feedback:
     cargo build --locked
-    uv run --locked python tools/loop.py
+    uv run --locked python -m tools.loop

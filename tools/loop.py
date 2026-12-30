@@ -2,7 +2,8 @@ import os
 from pathlib import Path
 
 from cocotb_tools.runner import get_runner
-from replay import checkout
+
+from tools.instrument import checkout
 
 host = Path.cwd()
 rtl = checkout() / "rtl"
@@ -15,4 +16,4 @@ runner.build(
     timescale=("1ns", "1ps"),
 )
 os.environ["TRACE_EXE"] = str(host / "target/debug/trace")
-runner.test(hdl_toplevel="loop_top", test_module="feedback", build_dir=build)
+runner.test(hdl_toplevel="loop_top", test_module="tools.feedback", build_dir=build)

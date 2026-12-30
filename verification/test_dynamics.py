@@ -1,10 +1,6 @@
-import runpy
-
 import pytest
 
-model = runpy.run_path("tools/dynamics.py")
-simulate = model["simulate"]
-metrics = model["metrics"]
+from tools.dynamics import metrics, simulate
 
 
 def test_step_response():
@@ -19,3 +15,9 @@ def test_step_response():
     assert simulate([16] * 12)[-1] == 8
     with pytest.raises(ValueError):
         simulate(step, delay=-1)
+
+
+def test_settling_requires_staying_inside_band():
+    result = metrics([4, 0.2, -0.5, -0.1])
+    assert result == {"settling_sample": 4, "overshoot_px": 0.5, "residual_px": -0.1}
+    assert metrics([-4, 0.25])["settling_sample"] is None

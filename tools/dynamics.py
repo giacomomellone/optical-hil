@@ -3,8 +3,8 @@
 import math
 from collections import deque
 
-LIMIT = 8.0
-BAND = 0.25
+LIMIT_PX = 8.0
+BAND_PX = 0.25
 
 
 def simulate(disturbance, response=1.0, delay=0, faults=()):
@@ -19,7 +19,7 @@ def simulate(disturbance, response=1.0, delay=0, faults=()):
         error = offset - position
         errors.append(error)
         if step not in faults:
-            command = min(LIMIT, max(-LIMIT, command + 0.5 * error))
+            command = min(LIMIT_PX, max(-LIMIT_PX, command + 0.5 * error))
         queue.append(command)
         position += response * (queue.popleft() - position)
     return errors
@@ -31,7 +31,7 @@ def metrics(errors):
     sign = math.copysign(1, errors[0])
     return {
         "settling_sample": next(
-            (i + 1 for i in range(len(errors)) if max(map(abs, errors[i:])) < BAND),
+            (i + 1 for i in range(len(errors)) if max(map(abs, errors[i:])) < BAND_PX),
             None,
         ),
         "residual_px": errors[-1],

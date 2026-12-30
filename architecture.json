@@ -1,24 +1,24 @@
 {
   "components": {
-    "runner": {
+    "optics": {
       "owner": "optical-hil",
-      "provides": "experiment evidence",
-      "requires": [
-        "camera",
-        "profiler"
-      ]
+      "provides": "weighted detector hits in \u00b5m and J",
+      "requires": []
     },
     "camera": {
       "owner": "optical-hil",
-      "provides": "4096 unsigned bytes",
+      "provides": "64 \u00d7 64 unsigned sensor bytes",
       "requires": [
         "optics"
       ]
     },
-    "optics": {
+    "runner": {
       "owner": "optical-hil",
-      "provides": "detector hits",
-      "requires": []
+      "provides": "revisioned experiment evidence",
+      "requires": [
+        "camera",
+        "profiler"
+      ]
     },
     "feedback": {
       "owner": "optical-hil",
@@ -31,7 +31,7 @@
     }
   },
   "pins": {
-    "opossum": "a6239cb89d91720997c2bb4a47c07d3b6a46c87e",
-    "beam-controller-fpga": "35c93e7931ea2eee6a3cc73fb8afa02b8220781a"
+    "beam-controller-fpga": "e35d807ff9511ea64728b0f4be7fde69054b5c00",
+    "opossum": "a6239cb89d91720997c2bb4a47c07d3b6a46c87e"
   }
 }

@@ -7,46 +7,23 @@ import subprocess
 import sys
 from pathlib import Path
 
+from tools.camera import ANGLES_MRAD, DISTANCE_MM, GAIN_PER_J, PITCH_UM, WIDTH
+from tools.instrument import checkout, output
 
-def output(*args):
-    return subprocess.check_output(args, text=True).strip()
-
-
-def checkout():
-    if override := os.getenv("RTL_DIR"):
-        return Path(override).resolve()
-    folder = Path("build/instrument").resolve()
-    pin = json.loads(Path("architecture.json").read_text())["pins"][
-        "beam-controller-fpga"
-    ]
-    if not folder.exists():
-        subprocess.run(
-            [
-                "git",
-                "clone",
-                "--no-checkout",
-                "https://github.com/giacomomellone/beam-controller-fpga.git",
-                folder,
-            ],
-            check=True,
-        )
-    if (
-        output("git", "-C", folder, "status", "--porcelain")
-        and (folder / "rtl").exists()
-    ):
-        raise RuntimeError("Dirty instrument checkout")
-    if subprocess.run(
-        ["git", "-C", folder, "cat-file", "-e", pin + "^{commit}"],
-        stderr=subprocess.DEVNULL,
-        check=False,
-    ).returncode:
-        subprocess.run(["git", "-C", folder, "fetch", "origin", pin], check=True)
-    subprocess.run(["git", "-C", folder, "checkout", "--detach", pin], check=True)
-    return folder
+COUNTS_PER_PIXEL = 1 << 8
+LATENCY_CYCLES = 14
+CLOCK_MHZ = 25
 
 
-def replay(folder, rtl):
-    camera = json.loads((folder / "camera.json").read_text())
+def expected_counts(data):
+    """Integer oracle using complete camera bytes, independent of RTL state."""
+    if len(data) != WIDTH**2 or not sum(data):
+        raise ValueError(f"Expected {WIDTH**2} bytes and nonzero intensity")
+    moment = sum(i % WIDTH * byte for i, byte in enumerate(data))
+    return moment * COUNTS_PER_PIXEL // sum(data)
+
+
+def simulate(folder, rtl):
     result = rtl / "build/sim/measurements.json"
     result.unlink(missing_ok=True)
     subprocess.run(
@@ -55,24 +32,36 @@ def replay(folder, rtl):
         env={**os.environ, "FRAME_DIR": str(folder.resolve())},
         check=True,
     )
-    records = json.loads(result.read_text())
-    for row, reading in zip(camera, records, strict=True):
-        data = (folder / row["frame"]).read_bytes()
-        if (
-            row["frame"] != reading["frame"]
-            or row["sha256"] != hashlib.sha256(data).hexdigest()
-        ):
-            raise ValueError("Frame mismatch")
-        expected = sum(i % 64 * v for i, v in enumerate(data)) * 256 // sum(data)
-        if reading["x"] != expected or reading["cycles"] != 14:
-            raise ValueError(reading)
-        row.update(
-            rtl_q8=reading["x"],
-            latency_cycles=reading["cycles"],
-            rtl_error_lsb=reading["x"] - expected,
-            rounding_px=reading["x"] / 256 - row["camera_px"],
+    return json.loads(result.read_text())
+
+
+def verify_measurement(row, reading, data):
+    name = row["frame"]
+    if reading["frame"] != name or hashlib.sha256(data).hexdigest() != row["sha256"]:
+        raise ValueError(f"{name}: frame identity or checksum mismatch")
+    expected = expected_counts(data)
+    if reading["x"] != expected or reading["cycles"] != LATENCY_CYCLES:
+        raise ValueError(
+            f"{name}: expected {expected} counts at {LATENCY_CYCLES} cycles, got {reading}"
         )
-    return camera
+    return {
+        **row,
+        "rtl_q8": reading["x"],
+        "latency_cycles": reading["cycles"],
+        "rtl_error_lsb": reading["x"] - expected,
+        "rounding_px": reading["x"] / COUNTS_PER_PIXEL - row["camera_px"],
+    }
+
+
+def replay(folder, rtl):
+    camera = json.loads((folder / "camera.json").read_text())
+    if [row["mrad"] for row in camera] != list(ANGLES_MRAD):
+        raise ValueError("Missing or reordered pitch sequence")
+    records = simulate(folder, rtl)
+    return [
+        verify_measurement(row, reading, (folder / row["frame"]).read_bytes())
+        for row, reading in zip(camera, records, strict=True)
+    ]
 
 
 def main():
@@ -81,13 +70,13 @@ def main():
         "pins": json.loads(Path("architecture.json").read_text())["pins"],
         "host": output("git", "rev-parse", "HEAD"),
         "config": {
-            "pitch_um": 50,
-            "size": 64,
-            "distance_mm": 100,
+            "pitch_um": PITCH_UM,
+            "size": WIDTH,
+            "distance_mm": DISTANCE_MM,
             "nominal_deg": 45,
             "sigma_um": 150,
-            "gain": 12500,
-            "clock_MHz": 25,
+            "gain": GAIN_PER_J,
+            "clock_MHz": CLOCK_MHZ,
         },
     }
     try:
