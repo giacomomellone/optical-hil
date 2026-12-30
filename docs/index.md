@@ -13,3 +13,5 @@ See [how to verify the design](verification.md).
 [Development and local documentation](development.md)
 
 [Fixed camera grid](specifications/camera.md)
+
+[Replay and instrument interfaces](specifications/replay.md)

@@ -6,7 +6,7 @@ Test beam alignment without a physical optical bench. OPOSSUM traces the reflect
 
 A **+1 mrad** mirror rotation moves the spot about 200 µm toward smaller column numbers. At 50 µm per pixel, the centroid moves from 31.5 to about 27.5.
 
-This branch generates and checks simulated camera images. Physical operation is unverified.
+Replay compares recorded camera images against simulated RTL. Physical operation is unverified.
 
 [Architecture](docs/index.md) · [Specifications](docs/specifications/optics.md) · [Verification](docs/verification.md)
 
@@ -15,7 +15,7 @@ This branch generates and checks simulated camera images. Physical operation is 
 ```sh
 nix develop
 just setup
-just experiment
+just integration
 ```
 
 [Development guide](docs/development.md)

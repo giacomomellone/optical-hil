@@ -13,3 +13,7 @@ Read the Markdown directly on GitHub or run `just docs` for local search and nav
 Run `just review https://github.com/giacomomellone/optical-hil/pull/3` from a published checkout with authenticated gh. Open the printed local URL. The page highlights changed components and links to the PR, specifications and checks. Expand either revision for its dependencies. Older branches can lack inventory data. Comparing FPGA revisions holds the current committed host revision constant.
 
 Only run `just reproduce URL` after trusting both revisions. This runs code with host access in temporary Git worktrees. It requires sibling clones and a CI recipe on each revision.
+
+## Instrument checkout
+
+Replay executes the pinned instrument driver under `build/instrument`. To test local changes set RTL_DIR to an absolute path to a trusted checkout. `just synth` maps the same profiler revision.

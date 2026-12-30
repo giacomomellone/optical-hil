@@ -11,10 +11,18 @@
       "requires": [
         "optics"
       ]
+    },
+    "runner": {
+      "owner": "optical-hil",
+      "provides": "revisioned experiment evidence",
+      "requires": [
+        "camera",
+        "profiler"
+      ]
     }
   },
   "pins": {
-    "beam-controller-fpga": "3af7e77e5cbe1ffedf1ae377074903414d2e5d82",
+    "beam-controller-fpga": "4f15705024f38d0780702ee2c1b8600a1e59264a",
     "opossum": "a6239cb89d91720997c2bb4a47c07d3b6a46c87e"
   }
 }

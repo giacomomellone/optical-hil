@@ -9,3 +9,7 @@ Run `just trace`. Inspect the [hit records](interfaces/hits.md) for two successi
 ## Camera
 
 Run `just experiment`. The checks in `tools/camera.py` compare the pitch sequence against OPT-01 through OPT-03 and CAM-01 through CAM-03. Inspect `build/camera.json` and the four numbered .raw frames. The camera unit tests cover clipping, pitch sign and malformed scene labels.
+
+## Replay
+
+Run `just integration`. Inspect `build/report.json` for the revisions, tool versions, frame hashes and separate camera, rounding and RTL errors. `verification/test_replay.py` injects mismatched frames, altered bytes, wrong counts and late measurements.
