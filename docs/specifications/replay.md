@@ -1,6 +1,6 @@
 # Replay one camera sequence
 
-The FPGA repository owns the [sensor stream](https://github.com/giacomomellone/beam-controller-fpga/blob/4f15705024f38d0780702ee2c1b8600a1e59264a/docs/interfaces/sensor.md) and [measurement output](https://github.com/giacomomellone/beam-controller-fpga/blob/4f15705024f38d0780702ee2c1b8600a1e59264a/docs/interfaces/measurement.md). The host supplies the exact recorded bytes to that revision.
+The FPGA repository owns the [sensor stream](https://github.com/giacomomellone/beam-controller-fpga/blob/e35d807ff9511ea64728b0f4be7fde69054b5c00/docs/interfaces/sensor.md) and [measurement output](https://github.com/giacomomellone/beam-controller-fpga/blob/e35d807ff9511ea64728b0f4be7fde69054b5c00/docs/interfaces/measurement.md). The host supplies the exact recorded bytes to that revision.
 
 | ID | Observable requirement |
 | --- | --- |

@@ -42,7 +42,7 @@ trace:
     mkdir -p build
     cargo run --locked --bin trace > build/hits.csv
 
-ci: setup check coverage docs-check integration synth
+ci: setup check coverage docs-check integration synth feedback
 
 # Browse the engineering guide at the URL printed by MkDocs
 docs:
@@ -60,3 +60,7 @@ integration: experiment
 
 synth:
     uv run --locked python -m tools.instrument
+
+feedback:
+    cargo build --locked
+    uv run --locked python -m tools.loop

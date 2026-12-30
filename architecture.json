@@ -19,10 +19,19 @@
         "camera",
         "profiler"
       ]
+    },
+    "feedback": {
+      "owner": "optical-hil",
+      "provides": "mirror pitch in mrad",
+      "requires": [
+        "profiler",
+        "optics",
+        "integrator"
+      ]
     }
   },
   "pins": {
-    "beam-controller-fpga": "4f15705024f38d0780702ee2c1b8600a1e59264a",
+    "beam-controller-fpga": "e35d807ff9511ea64728b0f4be7fde69054b5c00",
     "opossum": "a6239cb89d91720997c2bb4a47c07d3b6a46c87e"
   }
 }

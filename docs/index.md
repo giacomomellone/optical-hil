@@ -15,3 +15,5 @@ See [how to verify the design](verification.md).
 [Fixed camera grid](specifications/camera.md)
 
 [Replay and instrument interfaces](specifications/replay.md)
+
+[Feedback and actuator assumptions](specifications/feedback.md)

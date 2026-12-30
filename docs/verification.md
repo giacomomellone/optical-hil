@@ -13,3 +13,7 @@ Run `just experiment`. The checks in `tools/camera.py` compare the pitch sequenc
 ## Replay
 
 Run `just integration`. Inspect `build/report.json` for the revisions, tool versions, frame hashes and separate camera, rounding and RTL errors. `verification/test_replay.py` injects mismatched frames, altered bytes, wrong counts and late measurements.
+
+## Feedback
+
+Run `just feedback` for twelve independent optical traces driven by the previous RTL command. Compare `build/feedback/loop.json` against `build/feedback/metrics.json`. Check the signed trajectory as well as the final value. A single crossing of the target does not establish settling.
