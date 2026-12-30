@@ -11,3 +11,5 @@ Start with [optical geometry](specifications/optics.md).
 See [how to verify the design](verification.md).
 
 [Development and local documentation](development.md)
+
+[Fixed camera grid](specifications/camera.md)

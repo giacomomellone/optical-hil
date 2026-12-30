@@ -4,6 +4,13 @@
       "owner": "optical-hil",
       "provides": "weighted detector hits in \u00b5m and J",
       "requires": []
+    },
+    "camera": {
+      "owner": "optical-hil",
+      "provides": "64 \u00d7 64 unsigned sensor bytes",
+      "requires": [
+        "optics"
+      ]
     }
   },
   "pins": {

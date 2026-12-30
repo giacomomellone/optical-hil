@@ -42,7 +42,7 @@ trace:
     mkdir -p build
     cargo run --locked --bin trace > build/hits.csv
 
-ci: setup check coverage docs-check
+ci: setup check coverage docs-check experiment
 
 # Browse the engineering guide at the URL printed by MkDocs
 docs:
@@ -51,3 +51,6 @@ docs:
 # Validate the same Markdown and SVGs used on GitHub
 docs-check:
     uv run --locked mkdocs build --strict
+
+experiment: trace
+    uv run --locked python tools/camera.py
