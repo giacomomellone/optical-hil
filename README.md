@@ -9,3 +9,13 @@ A **+1 mrad** mirror rotation moves the spot about 200 µm toward smaller column
 This branch defines the design targets. Physical operation is unverified.
 
 [Architecture](docs/index.md) · [Specifications](docs/specifications/optics.md) · [Verification](docs/verification.md)
+
+## Get started
+
+```sh
+nix develop
+just setup
+just docs
+```
+
+[Development guide](docs/development.md)

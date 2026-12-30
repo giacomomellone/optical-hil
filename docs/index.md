@@ -9,3 +9,5 @@ A detector attached to the outgoing ray could follow the beam and conceal misali
 Start with [optical geometry](specifications/optics.md).
 
 See [how to verify the design](verification.md).
+
+[Development and local documentation](development.md)
